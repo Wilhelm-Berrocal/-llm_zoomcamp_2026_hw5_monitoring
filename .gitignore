@@ -13,6 +13,7 @@ htmlcov/
 
 # Virtual environments and secrets
 .venv/
+.uv-cache/
 .env
 .env.*
 !.env.example

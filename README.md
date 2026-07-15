@@ -57,7 +57,9 @@ uv run python homework.py --exporter console --runs 1
 uv run python homework.py --exporter sqlite --reset-db --runs 4
 ```
 
-Launch the optional trace dashboard after creating `traces.db`:
+## Optional Dashboard
+
+After generating `traces.db` with the SQLite command above, launch the trace dashboard:
 
 ```bash
 uv run streamlit run dashboard.py
@@ -71,16 +73,16 @@ Use the same query for all questions:
 How does the agentic loop keep calling the model until it stops?
 ```
 
-Fill the answers after running the console and SQLite exporters:
+Measured answers. Q3 uses the warmed-up SQLite runs instead of the first console call.
 
 | Question | Answer | Evidence |
 | --- | --- | --- |
-| Q1. First trace | TBD | Count `ReadableSpan` entries from `uv run python homework.py --exporter console --runs 1`. |
-| Q2. Capturing metrics as span attributes | TBD | Read `input_tokens` from the `llm` span. |
-| Q3. Span timing | TBD | Compare `search` and `llm` span durations. |
-| Q4. Saving traces to SQLite | TBD | Inspect distinct `name` values in the `spans` table. |
-| Q5. Querying trace data | TBD | Sum `duration_ms` by span name, excluding `rag`. |
-| Q6. Token stability across runs | TBD | Compare `input_tokens` across four `llm` spans. |
+| Q1. First trace | 3 | Console exporter produced `search`, `llm`, and `rag` spans. |
+| Q2. Capturing metrics as span attributes | 7000 | Measured `llm.input_tokens = 7111`; closest option is 7000. |
+| Q3. Span timing | 500-2000ms | Warmed-up SQLite `llm` durations were about 2010, 2442, 1799, and 1461 ms; median is about 1905 ms. |
+| Q4. Saving traces to SQLite | `rag`, `search`, and `llm` | SQLite span counts: `search = 4`, `llm = 4`, `rag = 4`. |
+| Q5. Querying trace data | `llm` | Total duration excluding `rag`: `llm = 7712.26 ms`, `search = 8.03 ms`. |
+| Q6. Token stability across runs | They're identical | `llm.input_tokens` across four runs: `[7111, 7111, 7111, 7111]`. |
 
 ## Files
 

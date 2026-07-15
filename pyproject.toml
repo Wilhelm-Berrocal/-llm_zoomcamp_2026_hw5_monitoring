@@ -1,0 +1,21 @@
+[project]
+name = "llm-zoomcamp-2026-hw5-monitoring"
+version = "0.1.0"
+description = "LLM Zoomcamp 2026 Homework 5: Monitoring with OpenTelemetry"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "gitsource>=0.0.5",
+    "minsearch>=0.1.1",
+    "openai>=2.43.0",
+    "opentelemetry-api",
+    "opentelemetry-sdk",
+    "pandas>=3.0.3",
+    "python-dotenv>=1.2.2",
+    "streamlit>=1.52.0",
+]
+
+[dependency-groups]
+dev = [
+    "jupyter>=1.1.1",
+]
